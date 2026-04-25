@@ -1,0 +1,10 @@
+{
+  "query": "What is the average age?",
+  "datasetData": {
+    "columns": ["name", "age"],
+    "data": [
+      {"name": "John", "age": 25},
+      {"name": "Jane", "age": 30}
+    ]
+  }
+}

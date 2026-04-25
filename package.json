@@ -1,0 +1,22 @@
+{
+  "name": "nika-vercel",
+  "version": "1.0.0",
+  "description": "NIKA - AI-Powered Data Analytics Platform",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "cd frontend && npm install && node node_modules/vite/bin/vite.js build",
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@vercel/node": "^3.0.0",
+    "papaparse": "^5.5.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.3",
+    "vite": "^5.4.2"
+  }
+}

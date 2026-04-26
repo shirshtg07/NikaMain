@@ -1,5 +1,5 @@
 // Test script to verify QA endpoint now returns question-specific responses
-const { generateGeminiAnswer } = require('./backend/src/services/qa.ts');
+const { generateGeminiAnswer } = require('./backend/src/services/qa.js');
 
 // Mock dataset
 const mockData = {

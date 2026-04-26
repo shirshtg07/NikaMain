@@ -1,21 +1,20 @@
-# NIKA.AI Gemini Safety Filter Fix Plan
+# TODO
 
-## Status: [IN PROGRESS] 
+## Completed
 
-### Backend Fixes (backend/src/server/routes/qa.ts)
-- [ ] **FIX1**: Add explicit `safetySettings: [{category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH"}, ...]` to ALL 4 `generateContent` calls
-- [ ] **FIX2**: Replace `fullPrompt` with exact DataScienceGPT `systemContext` template using `${dataTable}\n\n${columnStats}\n\nQuestion: ${query}`
-- [ ] **FIX3**: Update `REFUSAL_PHRASES` to exact task list + restructure retry with `neutralPrompt` 
-- [ ] **FIX4**: Add `buildFallbackAnswer(query, rows, columns)` function before route handler
+- Recreated missing `api/` serverless endpoint files required by migration docs.
+- Recreated QA service module under `backend/src/services/`.
+- Added `local-dev-server.js` so integration tests run without manual setup.
+- Fixed failing test scripts that referenced non-existent paths.
+- Updated `package.json` scripts to match current repository layout.
+- Replaced invalid frontend-only `vercel.json` with API-focused configuration.
+- Removed missing Firebase Functions config from `firebase.json`.
+- Added `.gitignore` for `node_modules`, `.vercel`, and `.env` files.
 
-### Frontend Fixes (frontend/src/components/AIInsights.tsx)  
-- [ ] **FIX5**: Add `sanitizeInsightQuestion(text, insightType, col1, col2?, values?)` utility function
-- [ ] **FIX6**: Add `FRONTEND_REFUSALS` detection in `sendMessage` after AI response + helpful tip overlay
-- [ ] Wrap ALL `setInput(prefill)` calls with `sanitizeInsightQuestion(...)`
+## Remaining Work (Recommended)
 
-### Verification 
-- [ ] Test 4 verification questions work without refusals
-- [ ] Confirm no TypeScript errors
-- [ ] Check console for process.env.NODE_ENV !== 'production' logs only
-
-**Next step:** Edit backend/src/server/routes/qa.ts with all 4 backend fixes in one edit_file operation
+- Integrate real Gemini API calls in `backend/src/services/qa.js` instead of fallback-only logic.
+- Add authentication and authorization checks to API handlers before production use.
+- Add persistent dataset storage (current implementation uses in-memory state only).
+- Add CI workflow to run `npm test` on every push.
+- Continue dependency hardening to reduce remaining `npm audit` findings in transitive Vercel tooling.

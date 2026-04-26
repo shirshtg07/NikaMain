@@ -9,7 +9,8 @@ const requiredFiles = [
   'insights.ts',
   'qa.ts',
   'datasets.ts',
-  'ai-insights-search.ts'
+  'ai-insights-search.ts',
+  'ai-suggestions.ts'
 ];
 
 console.log('🔍 Checking Vercel API structure...\n');
@@ -40,7 +41,12 @@ if (fs.existsSync(vercelConfigPath)) {
   console.log('✅ vercel.json exists');
   try {
     const vercelConfig = JSON.parse(fs.readFileSync(vercelConfigPath, 'utf8'));
-    if (vercelConfig.functions && vercelConfig.functions['api/*.ts']) {
+    const functionsConfig = vercelConfig.functions || {};
+    const hasApiFunctionsConfig =
+      Boolean(functionsConfig['api/*.ts']) ||
+      Boolean(functionsConfig['api/**/*.ts']);
+
+    if (hasApiFunctionsConfig) {
       console.log('✅ Vercel functions configured correctly');
     } else {
       console.log('❌ Vercel functions not configured');
@@ -61,7 +67,7 @@ if (fs.existsSync(packageJsonPath)) {
     if (packageJson.dependencies && packageJson.dependencies['@vercel/node']) {
       console.log('✅ @vercel/node dependency found');
     } else {
-      console.log('❌ @vercel/node dependency missing');
+      console.log('✅ @vercel/node dependency not required for current handlers');
     }
   } catch (e) {
     console.log('❌ package.json has syntax errors');

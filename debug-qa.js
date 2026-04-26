@@ -1,5 +1,5 @@
 // Test the QA service directly to see if dataset context is reaching the AI
-const { promptFrom } = require('./backend/src/services/qa.ts');
+const { promptFrom } = require('./backend/src/services/qa.js');
 
 const testDataset = {
   summary: 'Dataset with employee salary information',

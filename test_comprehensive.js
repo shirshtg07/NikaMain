@@ -1,6 +1,7 @@
 // Comprehensive test for the AI QA functionality
 const fs = require('fs');
 const path = require('path');
+const { startLocalApiServer } = require('./local-dev-server');
 
 // Test 1: Check if backend is running and Gemini is configured
 async function testHealthEndpoint() {
@@ -105,26 +106,31 @@ async function simulateFrontendRequest() {
 
 // Run all tests
 async function runAllTests() {
+  const localApi = await startLocalApiServer();
+
   console.log('🚀 Starting comprehensive AI QA testing...\n');
 
-  const geminiConfigured = await testHealthEndpoint();
-  console.log('📊 Gemini configured:', geminiConfigured, '\n');
+  try {
+    const geminiConfigured = await testHealthEndpoint();
+    console.log('📊 Gemini configured:', geminiConfigured, '\n');
 
-  if (!geminiConfigured) {
-    console.log('❌ Gemini not configured. Please check your .env file.');
-    return;
+    if (!geminiConfigured) {
+      console.log('⚠️ Gemini API key not configured. Continuing with local fallback engine.\n');
+    }
+
+    await testQASimple();
+    console.log('');
+
+    await testQAEndpoint();
+    console.log('');
+
+    await simulateFrontendRequest();
+    console.log('');
+
+    console.log('✅ All tests completed!');
+  } finally {
+    await localApi.stop();
   }
-
-  await testQASimple();
-  console.log('');
-
-  await testQAEndpoint();
-  console.log('');
-
-  await simulateFrontendRequest();
-  console.log('');
-
-  console.log('✅ All tests completed!');
 }
 
 // Run the tests

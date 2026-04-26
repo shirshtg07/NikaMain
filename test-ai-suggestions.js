@@ -1,5 +1,9 @@
+const { startLocalApiServer } = require('./local-dev-server');
+
 // Test script for AI Suggestions API
 const testAISuggestions = async () => {
+  const localApi = await startLocalApiServer();
+
   const testData = {
     dataset_summary: {
       rows: 100,
@@ -30,6 +34,8 @@ const testAISuggestions = async () => {
     console.log('AI Suggestions Response:', JSON.stringify(data, null, 2));
   } catch (error) {
     console.error('Error testing AI suggestions:', error);
+  } finally {
+    await localApi.stop();
   }
 };
 

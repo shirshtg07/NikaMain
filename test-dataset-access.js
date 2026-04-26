@@ -1,3 +1,5 @@
+const { startLocalApiServer } = require('./local-dev-server');
+
 // Test data simulating a salary dataset
 const testDataset = {
   data: [
@@ -15,6 +17,8 @@ const testDataset = {
 };
 
 async function testDatasetAccess() {
+  const localApi = await startLocalApiServer();
+
   try {
     console.log('🧪 Testing AI dataset access...');
     
@@ -40,6 +44,8 @@ async function testDatasetAccess() {
     }
   } catch (error) {
     console.error('🚨 Test error:', error.message);
+  } finally {
+    await localApi.stop();
   }
 }
 

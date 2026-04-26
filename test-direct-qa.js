@@ -1,5 +1,9 @@
+const { startLocalApiServer } = require('./local-dev-server');
+
 // Test the QA service directly by calling the endpoint with minimal data
 async function testDirectQA() {
+  const localApi = await startLocalApiServer();
+
   try {
     console.log('🧪 Testing AI with direct dataset data...');
     
@@ -26,13 +30,15 @@ async function testDirectQA() {
     console.log('📊 AI Response:', JSON.stringify(result, null, 2));
     
     // Check if the AI actually used the data
-    if (result.answer && result.answer.includes('John Doe') || result.answer.includes('Bob Johnson')) {
+    if (result.answer && (result.answer.includes('John Doe') || result.answer.includes('Bob Johnson'))) {
       console.log('✅ SUCCESS: AI used the dataset data!');
     } else {
       console.log('❌ FAILURE: AI did not use the dataset data');
     }
   } catch (error) {
     console.error('🚨 Test error:', error.message);
+  } finally {
+    await localApi.stop();
   }
 }
 
